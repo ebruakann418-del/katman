@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="105" height="245" viewBox="0 0 105 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_0_102" fill="white">
+<path d="M105 122.5C105 190.155 81.4949 245 52.5 245C23.5051 245 0 190.155 0 122.5C0 54.8451 23.5051 0 52.5 0C81.4949 0 105 54.8451 105 122.5Z"/>
+</mask>
+<ellipse id="Katman halkas&#196;&#177; 1" opacity="0.62" cx="52.5" cy="122.5" rx="52.5" ry="122.5" stroke-width="3" stroke="#A36E42" stroke-opacity="0.35" mask="url(#stroke0_0_102)"/>
+</svg>

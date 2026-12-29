@@ -1,0 +1,46 @@
+body{margin:0;background:#361b11;overflow-x:hidden;font-family:Manrope,sans-serif}
+#site{width:1440px;height:6634px;overflow:hidden;margin:auto}
+#layers{opacity:0;pointer-events:none}
+#layers [data-name^='Baklava / Görsel']{opacity:1}
+#layers,[data-node-id='209:389'],[data-name$='katman etiketleri'],#layers>div{transition:opacity .55s,translate .65s}
+.split #layers,.split [data-name$='katman etiketleri']{opacity:1}
+.split [data-node-id='209:389']{opacity:0}
+#layers>div{translate:0 60px}.split #layers>div{translate:0 0}
+button,a,[data-name^='Sıra']{cursor:pointer;transition:filter .25s,scale .25s}
+button:hover,a:hover{filter:brightness(1.1);scale:1.025}
+#galeri{transition:translate .55s}
+dialog{margin:auto;padding:18px;border-radius:16px;background:#f5ebdc;color:#381b13;text-align:center}dialog img{max-height:72vh;max-width:80vw;margin:auto}dialog button{font-size:28px;display:block;margin-left:auto}dialog::backdrop{background:#1e0c09cc}
+.rotate-9{rotate:9deg}.-rotate-9{rotate:-9deg}.rotate-18{rotate:18deg}.-rotate-18{rotate:-18deg}
+[data-name^="Kolaj /"] [data-name^="Fotoğraf kolajı"]>div:not(:first-child):nth-child(3){rotate:-3deg}
+[data-name^='Fotoğraf kolajı']>div:nth-child(4){rotate:3deg}
+[data-name^='Hikâye kartı']{transition:scale .3s,filter .3s}
+[data-name^='Hikâye kartı']:hover{scale:1.025}
+[data-name='Tam boy tabak 1']{animation:enter 1s ease-out}
+@keyframes enter{from{translate:65% 0;opacity:0}}
+#ikram img{transition:translate .6s,scale .6s}
+#ikram .serve [data-name='Kutudaki baklava'] img{translate:55% 0;scale:.45;opacity:0}
+#ikram .serve [data-name='Sofradaki baklava'] img{translate:-38% 0;scale:1.45}
+#menu button:hover{color:#dfb78a}
+#menu button:last-child:hover{color:#32170f}
+#menu button:first-child:hover img{rotate:360deg;transition:rotate 1s}
+[data-name='Hikâye şeridi 1']{pointer-events:none}
+#galeri{touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.split [data-node-id="89:2"]{opacity:0}
+#layers>div:not([data-name^="Katman "]){display:none}
+#layers>div[data-name^=Katman]{left:150px; width:300px;height:180px}
+#layers>div[data-name^="Katman 1"]{top:0}
+#layers>div[data-name^="Katman 2"]{top:110px}
+#layers>div[data-name^="Katman 3"]{top:220px}
+#layers>div[data-name^="Katman 4"]{top:330px}
+#layers [data-name^="Bağ"]{pointer-events:none}
+[data-name$="katman etiketleri"] [data-name$="çizgisi"]{width:270px}
+[data-name$="katman etiketleri"] [data-name$="noktası"]{left:566px}
+[data-node-id="101:9"]{width:580px}
+#site [data-node-id="56:4"]{letter-spacing:-.03em}
+#site [data-node-id="209:389"]{pointer-events:none}
+#site [data-name^="Tarihsel fotoğraf"]:hover{scale:1.08}
+#site [data-name^="Tarihsel fotoğraf"]{transition:scale .3s}
+#site [data-name^="Hikâye kartı"] p{word-break:normal}
+#site [data-name^="Hikâye kartı"] a{touch-action:manipulation}
+#menu [data-name="Keşfe başla / CTA"]:hover{color:#32170f}
