@@ -31,9 +31,9 @@ function slide(delta){
 }
 named('Önceki kutu').onclick=()=>slide(-1)
 named('Sonraki kutu').onclick=()=>slide(1)
-let start=null
-strip.onpointerdown=e=>start=e.clientX
-strip.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)>35)slide(e.clientX<start?1:-1);start=null}
+let start=null,swiped=false
+strip.onpointerdown=e=>{start=e.clientX;swiped=false}
+strip.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)>35){swiped=true;slide(e.clientX<start?1:-1)};start=null}
 strip.ondragstart=()=>false
 const modal=$('dialog')
 function show(item,label){
@@ -41,8 +41,8 @@ function show(item,label){
  img.src=item.querySelector('img').src;img.alt=label
  modal.querySelector('p').textContent=label;modal.showModal()
 }
-slots.forEach(el=>el.onclick=()=>show(el,el.querySelector('p').textContent))
-all('button[data-name^="Tarihsel fotoğraf"]').forEach(el=>el.onclick=()=>show(el,el.dataset.name.split('/ ')[1]))
+slots.forEach(el=>el.onclick=e=>(!swiped||!e.detail)&&show(el,el.querySelector('p').textContent))
+all('button[data-name^="Tarihsel fotoğraf"]').forEach(el=>el.onclick=e=>(!swiped||!e.detail)&&show(el,el.dataset.name.split('/ ')[1]))
 modal.onclick=()=>modal.close()
 $('#ikram button').onclick=e=>e.currentTarget.classList.toggle('serve')
 // Keep the single pastry crops identical to the four expanded Figma cards.
@@ -51,3 +51,18 @@ cards.forEach((state,i)=>{
  visual.style.left='0'
  $('#layers [data-name^="Katman '+(i+1)+' ·"]').replaceChildren(visual)
 })
+node('56:8').dataset.copy=node('56:8').textContent
+split.setAttribute('aria-pressed','false')
+all('#layers>div[data-name^="Katman "]').forEach(el=>{
+ const i=Number(el.dataset.name[7])-1
+ el.style.setProperty('--delay',i*65+'ms')
+ el.style.setProperty('--stack',(1.5-i)*100+'px')
+ el.onclick=()=>{select(i);jump('kultur')}
+})
+strip.onpointercancel=()=>{start=null}
+slots.forEach(el=>{
+ const btn=el.querySelector('button')||el.querySelector('div')
+ btn.setAttribute('aria-label',el.querySelector('p').textContent)
+ if(btn.tagName!=='BUTTON'){btn.tabIndex=0;btn.setAttribute('role','button');btn.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();btn.click()}}}
+})
+$('#ikram button').setAttribute('aria-label','Kutudan sofraya geçiş')
